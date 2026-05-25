@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¿Quieres ser mi tilina?</title>
+
+  <style>
+    body{
+      margin:0;
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(135deg,#ff8fab,#ffb3c6);
+      font-family:Arial, sans-serif;
+      overflow:hidden;
+    }
+
+    .card{
+      background:white;
+      padding:40px;
+      border-radius:25px;
+      text-align:center;
+      width:350px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.2);
+      position:relative;
+    }
+
+    h1{
+      color:#ff4d6d;
+      font-size:2rem;
+      margin-bottom:10px;
+    }
+
+    p{
+      color:#555;
+      font-size:1.1rem;
+      margin-bottom:30px;
+    }
+
+    .buttons{
+      position:relative;
+      height:120px;
+    }
+
+    button{
+      padding:12px 25px;
+      border:none;
+      border-radius:30px;
+      font-size:1rem;
+      cursor:pointer;
+      transition:0.2s;
+    }
+
+    #si{
+      background:#ff4d6d;
+      color:white;
+      margin-right:15px;
+    }
+
+    #si:hover{
+      transform:scale(1.08);
+    }
+
+    #no{
+      background:#ddd;
+      color:#333;
+      position:absolute;
+    }
+
+    .heart{
+      font-size:60px;
+      animation:latido 1s infinite;
+      color:#ff4d6d;
+    }
+
+    @keyframes latido{
+      0%{transform:scale(1);}
+      50%{transform:scale(1.2);}
+      100%{transform:scale(1);}
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <div class="heart">❤️</div>
+
+    <h1>¿Quieres ser mi tilina?</h1>
+
+    <p>
+      Prometo darte cariño, atención y muchos mensajitos bonitos 💖
+    </p>
+
+    <div class="buttons">
+      <button id="si" onclick="aceptar()">Sí 💕</button>
+
+      <button id="no"
+        onmouseover="moverBoton()">
+        No 😿
+      </button>
+    </div>
+  </div>
+
+  <script>
+    function aceptar(){
+      alert("Sabía que dirías que sí 💖✨");
+    }
+
+    function moverBoton(){
+      const boton = document.getElementById("no");
+
+      const x = Math.random() * 250;
+      const y = Math.random() * 80;
+
+      boton.style.left = x + "px";
+      boton.style.top = y + "px";
+    }
+  </script>
+
+</body>
+</html>
